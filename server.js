@@ -26,10 +26,10 @@ app.get("/test", (req, res) => {
 });
 
 const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "",
-    database: "lab3"
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "",
+    database: process.env.DB_NAME || "lab3"
 });
 
 //log in a returning a user 

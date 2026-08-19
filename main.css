@@ -1,0 +1,101 @@
+*, *::before, *::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: beige;
+}
+body{
+    min-height: 100vh;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+
+
+    justify-content: center;
+    align-items: center;
+    
+}
+
+#counter{
+    font-size: 250px;
+}
+
+/*buttons*/
+.loginBttn{
+    background-color: black;
+    color: white;
+    border: none;
+
+    border-radius: 6px;
+    font-size: 15px;
+    transition:transform 1.0s ease;
+    transition: background-color 0.3s ease;
+}
+.loginBttn:hover{
+    background-color: rgb(255, 200, 0);
+    transform: translatey(-0.5px);
+    cursor: pointer;
+}
+.loginBttn:active{
+    transform: translatey(1px);
+    
+}
+.loginBttn{
+    padding: 10px 15px;
+    margin-right: 25px;
+    margin-top: 10px;
+}
+
+/*add bttns*/
+#addBttn{
+    padding: 20px 60px;
+    border-radius: 10px;
+    background-color: black;
+    color: white;
+
+    font-size: 50px;
+    transition:transform 1.0s ease;
+    transition: background-color 0.3s ease;
+}
+#addBttn:hover{
+    background-color: rgb(255, 200, 0);
+    transform: translatey(-0.5px);
+    cursor: pointer;
+}
+
+/*navbar*/
+.navBar{
+    width: 100%;
+    height: auto;
+
+    display: flex;
+    justify-content: end;
+}
+
+/*flexbox for num container*/
+.flexbox{
+    height: 100vh;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+/*num container*/
+.numContainer{
+
+    width: auto;
+    height: auto;
+    padding: 20px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+}

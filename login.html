@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Login</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="login.css">
+    </head>
+    <body>
+        <span id="titleName">WELCOME TO NUMBER COUNTER</span>
+
+            <div class="card">
+                <form id="signupContainer" class="hidden">
+                    <div class="loginInfo">
+                        <div class="emailInput">
+                            <span>Email Address</span>
+                            <input type="email" placeholder="Enter email" id="signupEmail">
+                        </div>
+
+                        <div class="paswrdInput">
+                            <span>Password</span>
+                            <input type="password" placeholder="Enter password" id="firstPassword">
+                        </div>
+
+                        <div class="paswrdInput">
+                            <span>Confirm Password</span>
+                            <input type="password" placeholder="Re Type Password" id="secondPassword">
+                        </div>
+
+                        <button type="button" class="loginBttn" id="signupBttn" onclick="handleSignup()">CREATE ACCOUNT</button>
+                        <span class="lineBreak">OR</span>
+                        <button type="button" class="loginBttn" id="showLogin">Have an account? Log In</button>
+                    </div>
+                </form>
+
+                <form id="loginContainer" >
+                    <div class="loginInfo">
+                        <div class="emailInput">
+                            <span>Email Address</span>
+                            <input type="email" placeholder="Enter email" id="loginEmail">
+                        </div>
+
+                        <div class="paswrdInput">
+                            <span>Password</span>
+                            <input type="password" placeholder="Enter password" id="userPassword">
+                        </div>
+                        <button type="button" class="loginBttn" id="loginbttn" onclick="handleLogin()">LOG IN</button>
+
+                        <span class="lineBreak">OR</span>
+                        <button type="button" class="loginBttn" id="showSignUp">CREATE AN ACCOUNT</button>
+                    </div>
+                </form>
+
+            </div>
+            <span id="loginError" style="color: red"></span>
+            <span id="loginConfirmed" style="color: green"></span>
+
+
+        <script>
+            signUpForm = document.getElementById("signupContainer");
+            loginForm = document.getElementById("loginContainer");
+
+            // SWITCH FROM login to sign up 
+            document.getElementById("showSignUp").addEventListener("click", () => {
+                loginForm.classList.add("hidden");
+                signUpForm.classList.remove("hidden");
+            })
+
+            //switch from sign up to login
+            document.getElementById("showLogin").addEventListener("click", () => {
+                loginForm.classList.remove("hidden");
+                signUpForm.classList.add("hidden");
+            })
+
+            //checking to see if passwords match
+            function handleSignup(){
+                userEmail = document.getElementById("signupEmail").value;
+                password = document.getElementById("firstPassword").value;
+                RePassword = document.getElementById("secondPassword").value;
+                error = document.getElementById("loginError");
+
+                if(password !== RePassword){
+                    error.innerHTML = `<p>Passwords do not match</p>`;
+                    return;
+                }else{
+                    error.innerHTML = `<p></p>`;
+                }
+
+                fetch("/signUp",{
+                    method: "POST",
+                    headers: {"Content-Type" : "Application/json"},
+                    body: JSON.stringify({email: userEmail, password: password})
+                })
+                .then(response => response.json())
+                .then(data =>{
+                    if(data.success){
+                        document.getElementById("loginConfirmed").innerHTML = `<p>${data.message}</p>`
+                    }
+                    else{
+                        error.innerHTML = `<p>${data.message}</p>`
+                    }
+                })
+            }
+            
+            //logging user in 
+            function handleLogin(){
+                let userEmail = document.getElementById("loginEmail").value;
+                let userPassword = document.getElementById("userPassword").value;
+
+                fetch("/login",{
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({email: userEmail, password: userPassword})
+                })
+                .then(response => response.json())
+                .then(data =>{
+                    if(data.success){
+                        window.location.href = "/main.html";
+                    }else{
+                        document.getElementById("loginError").innerHTML = data.message;
+                    }
+                })
+
+            }
+
+
+
+        </script>
+    </body>
+</html>
